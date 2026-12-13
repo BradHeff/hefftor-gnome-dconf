@@ -7,7 +7,7 @@ color-scheme='prefer-dark'
 accent-color='purple'
 gtk-theme='Juno-palenight'
 icon-theme='Tela-blue-dark'
-cursor-theme='Bibata-Modern-Ice'
+cursor-theme='Bibata_Ice'
 font-name='Roboto 11'
 document-font-name='Roboto 11'
 monospace-font-name='Hack 11'
@@ -69,9 +69,12 @@ command='nautilus --new-window'
 binding='<Super>f'
 
 [org/gnome/shell]
-enabled-extensions=['arcmenu@arcmenu.com', 'appindicatorsupport@rgcjonas.gmail.com']
+enabled-extensions=['arcmenu@arcmenu.com', 'appindicatorsupport@rgcjonas.gmail.com', 'user-theme@gnome-shell-extensions.gcampax.github.com']
 favorite-apps=['firefox.desktop', 'org.gnome.Nautilus.desktop', 'org.gnome.Console.desktop', 'org.gnome.TextEditor.desktop', 'hefftor-welcome-app.desktop', 'org.gnome.Settings.desktop']
 welcome-dialog-last-shown-version='999'
+
+[org/gnome/shell/extensions/user-theme]
+name='Juno-palenight'
 
 [org/gnome/shell/extensions/arcmenu]
 menu-layout='redmond'
