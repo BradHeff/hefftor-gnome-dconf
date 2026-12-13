@@ -1,0 +1,11 @@
+# HefftorLinux look for the GDM login screen. After editing: sudo dconf update
+
+[org/gnome/desktop/interface]
+color-scheme='prefer-dark'
+accent-color='purple'
+icon-theme='Tela-blue-dark'
+cursor-theme='Bibata-Modern-Ice'
+font-name='Roboto 11'
+
+[org/gnome/login-screen]
+logo='/usr/share/pixmaps/hefftorlinux-white.png'
