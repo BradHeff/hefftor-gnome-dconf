@@ -3,7 +3,7 @@
 [org/gnome/desktop/interface]
 color-scheme='prefer-dark'
 accent-color='purple'
-icon-theme='Tela-blue-dark'
+icon-theme='Tela-purple-dark'
 cursor-theme='Bibata_Ice'
 font-name='Roboto 11'
 
