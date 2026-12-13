@@ -1,0 +1,63 @@
+#!/bin/sh
+#
+# Give the GDM login screen the Hefftor-Dark background (#292D3E) instead of
+# GNOME's grey. GDM can't use a shell theme or extension, and dconf has no
+# setting for this colour, so we rebuild GNOME Shell's theme resource with one
+# extra rule. A pacman hook runs this after every gnome-shell install or
+# upgrade, because the upgrade puts GNOME's own file back.
+#
+# Undo: sudo pacman -S gnome-shell (reinstalls the original file), after
+# removing /usr/share/libalpm/hooks/hefftor-gdm-background.hook.
+#
+set -eu
+
+resource=/usr/share/gnome-shell/gnome-shell-theme.gresource
+prefix=/org/gnome/shell/theme
+colour='#292D3E'
+marker='/* HefftorLinux login screen background */'
+
+[ -f "$resource" ] || exit 0
+if ! command -v gresource >/dev/null || ! command -v glib-compile-resources >/dev/null; then
+    echo "hefftor-gdm-background: gresource/glib-compile-resources missing, login screen left grey" >&2
+    exit 0
+fi
+
+work=$(mktemp -d)
+trap 'rm -rf "$work"' EXIT INT TERM
+
+xml="$work/theme.gresource.xml"
+{
+    echo '<?xml version="1.0" encoding="UTF-8"?>'
+    echo '<gresources>'
+    echo "  <gresource prefix=\"$prefix\">"
+} > "$xml"
+
+for path in $(gresource list "$resource"); do
+    case "$path" in
+        "$prefix"/*) rel=${path#"$prefix"/} ;;
+        *) echo "hefftor-gdm-background: unexpected path $path, nothing changed" >&2; exit 0 ;;
+    esac
+    mkdir -p "$work/src/$(dirname "$rel")"
+    gresource extract "$resource" "$path" > "$work/src/$rel"
+    echo "    <file>$rel</file>" >> "$xml"
+done
+
+printf '  </gresource>\n</gresources>\n' >> "$xml"
+
+patched=0
+for css in gnome-shell-dark.css gnome-shell-light.css; do
+    file="$work/src/$css"
+    [ -f "$file" ] || continue
+    # Drop an older copy of our rule (the hook also runs when this package
+    # is upgraded), then add the current one at the end so it wins.
+    sed -i "\\|^/\\* HefftorLinux login screen background \\*/|,\$d" "$file"
+    [ -n "$(tail -c 1 "$file")" ] && echo >> "$file"
+    printf '%s\n#lockDialogGroup { background-color: %s; }\n' "$marker" "$colour" >> "$file"
+    patched=1
+done
+[ "$patched" = 1 ] || exit 0
+
+glib-compile-resources --sourcedir="$work/src" --target="$work/out.gresource" "$xml"
+install -m 644 "$work/out.gresource" "$resource.hefftor-new"
+mv -f "$resource.hefftor-new" "$resource"
+echo "hefftor-gdm-background: login screen background set to $colour"

@@ -1,0 +1,11 @@
+[Trigger]
+Type = Package
+Operation = Install
+Operation = Upgrade
+Target = gnome-shell
+Target = hefftor-gnome-dconf-git
+
+[Action]
+Description = Giving the GDM login screen the Hefftor-Dark background...
+When = PostTransaction
+Exec = /usr/lib/hefftor-gnome-dconf/gdm-background
