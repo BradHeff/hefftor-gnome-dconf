@@ -4,7 +4,7 @@
 color-scheme='prefer-dark'
 accent-color='purple'
 icon-theme='Tela-blue-dark'
-cursor-theme='Bibata-Modern-Ice'
+cursor-theme='Bibata_Ice'
 font-name='Roboto 11'
 
 [org/gnome/login-screen]
